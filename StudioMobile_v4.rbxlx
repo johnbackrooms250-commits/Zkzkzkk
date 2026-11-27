@@ -1,0 +1,1130 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+  <Meta name="ExplicitAutoJoints">true</Meta>
+  <External>null</External>
+  <External>nil</External>
+  <Item class="Workspace" referent="RBX0001">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="Anchored">true</bool>
+      <Vector3 name="Gravity"><X>0</X><Y>-196.2</Y><Z>0</Z></Vector3>
+    </Properties>
+    <Item class="Part" referent="RBX0002">
+      <Properties>
+        <string name="Name">Baseplate</string>
+        <bool name="Anchored">true</bool>
+        <bool name="CanCollide">true</bool>
+        <Vector3 name="size"><X>512</X><Y>20</Y><Z>512</Z></Vector3>
+        <CoordinateFrame name="CFrame">
+          <X>0</X><Y>-10</Y><Z>0</Z>
+          <R00>1</R00><R01>0</R01><R02>0</R02>
+          <R10>0</R10><R11>1</R11><R12>0</R12>
+          <R20>0</R20><R21>0</R21><R22>1</R22>
+        </CoordinateFrame>
+        <Color3 name="Color3uint8"><R>0.388</R><G>0.373</G><B>0.384</B></Color3>
+        <token name="Material">256</token>
+        <token name="shape">1</token>
+      </Properties>
+    </Item>
+    <Item class="SpawnLocation" referent="RBX0003">
+      <Properties>
+        <string name="Name">SpawnLocation</string>
+        <bool name="Anchored">true</bool>
+        <bool name="CanCollide">true</bool>
+        <Vector3 name="size"><X>12</X><Y>1</Y><Z>12</Z></Vector3>
+        <CoordinateFrame name="CFrame">
+          <X>0</X><Y>0.5</Y><Z>0</Z>
+          <R00>1</R00><R01>0</R01><R02>0</R02>
+          <R10>0</R10><R11>1</R11><R12>0</R12>
+          <R20>0</R20><R21>0</R21><R22>1</R22>
+        </CoordinateFrame>
+        <Color3 name="Color3uint8"><R>0.2</R><G>0.6</G><B>0.9</B></Color3>
+        <bool name="Neutral">true</bool>
+        <int name="Duration">0</int>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX0004">
+      <Properties>
+        <string name="Name">ColorBlock</string>
+        <bool name="Anchored">true</bool>
+        <bool name="CanCollide">true</bool>
+        <Vector3 name="size"><X>8</X><Y>8</Y><Z>8</Z></Vector3>
+        <CoordinateFrame name="CFrame">
+          <X>20</X><Y>4</Y><Z>0</Z>
+          <R00>1</R00><R01>0</R01><R02>0</R02>
+          <R10>0</R10><R11>1</R11><R12>0</R12>
+          <R20>0</R20><R21>0</R21><R22>1</R22>
+        </CoordinateFrame>
+        <Color3 name="Color3uint8"><R>0.22</R><G>0.56</G><B>0.91</B></Color3>
+        <token name="Material">256</token>
+        <token name="shape">1</token>
+      </Properties>
+      <Item class="Script" referent="RBX0005">
+        <Properties>
+          <string name="Name">TouchRecolor</string>
+          <ProtectedString name="Source"><![CDATA[local part = script.Parent
+local colors = {
+	Color3.fromRGB(57, 121, 232),
+	Color3.fromRGB(255, 170, 60),
+	Color3.fromRGB(90, 200, 120),
+	Color3.fromRGB(220, 80, 90),
+}
+local index = 1
+
+part.Touched:Connect(function(hit)
+	local character = hit.Parent
+	if character and character:FindFirstChildOfClass("Humanoid") then
+		index = index % #colors + 1
+		part.Color = colors[index]
+		print("Recolored by " .. character.Name)
+	end
+end)]]></ProtectedString>
+          <bool name="Disabled">false</bool>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Lighting" referent="RBX0010">
+    <Properties>
+      <string name="Name">Lighting</string>
+      <float name="ClockTime">14</float>
+      <float name="Brightness">2</float>
+      <float name="GeographicLatitude">41.7</float>
+      <Color3 name="Ambient"><R>0.5</R><G>0.5</G><B>0.5</B></Color3>
+      <Color3 name="OutdoorAmbient"><R>0.5</R><G>0.5</G><B>0.5</B></Color3>
+    </Properties>
+  </Item>
+  <Item class="Players" referent="RBX0011">
+    <Properties>
+      <string name="Name">Players</string>
+    </Properties>
+  </Item>
+  <Item class="ReplicatedStorage" referent="RBX0012">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+<Item class="ModuleScript" referent="RBXCATALOG"><Properties>
+<string name="Name">ObjectCatalog</string>
+<ProtectedString name="Source"><![CDATA[local M = {}
+
+-- Sections follow the mobile app layout: Build, Model, UI, Script, Animation, Effects, Values.
+M.Sections = {
+	Build = {"Part", "MeshPart", "Model", "Folder", "UnionOperation", "Terrain", "SpawnLocation", "Seat", "VehicleSeat", "TrussPart", "Camera"},
+	Model = {"Attachment", "WeldConstraint", "Motor6D", "HingeConstraint", "BallSocketConstraint", "RopeConstraint", "SpringConstraint", "AlignPosition", "AlignOrientation", "LinearVelocity", "VectorForce", "NoCollisionConstraint"},
+	UI = {"ScreenGui", "SurfaceGui", "BillboardGui", "Frame", "ScrollingFrame", "CanvasGroup", "ViewportFrame", "TextLabel", "TextButton", "TextBox", "ImageLabel", "ImageButton", "VideoFrame", "UICorner", "UIStroke", "UIGradient", "UIPadding", "UIListLayout", "UIGridLayout", "UIPageLayout", "UIScale", "UIAspectRatioConstraint", "UITextSizeConstraint", "UISizeConstraint"},
+	Script = {"Script", "LocalScript", "ModuleScript", "RemoteEvent", "RemoteFunction", "UnreliableRemoteEvent", "BindableEvent", "BindableFunction", "Actor", "Configuration"},
+	Animation = {"Animation", "Animator", "AnimationController", "KeyframeSequence", "Keyframe", "KeyframeMarker", "Pose", "Bone", "IKControl", "FaceControls"},
+	Effects = {"ParticleEmitter", "Beam", "Trail", "Smoke", "Fire", "Sparkles", "Highlight", "Explosion", "PointLight", "SpotLight", "SurfaceLight", "Sound", "SoundGroup", "AudioEqualizer", "AudioReverb", "AudioEcho", "AudioDistortion"},
+	Values = {"BoolValue", "IntValue", "NumberValue", "StringValue", "ObjectValue", "Vector3Value", "CFrameValue", "Color3Value", "BrickColorValue"},
+}
+
+-- Starting properties for classes that need them. Anything not listed uses Roblox defaults.
+M.Defaults = {
+	Part = {Size = Vector3.new(4, 1, 4), Anchored = true},
+	ScreenGui = {ResetOnSpawn = false},
+	Frame = {Size = UDim2.fromOffset(200, 100), BackgroundColor3 = Color3.fromRGB(32, 35, 43)},
+	TextButton = {Size = UDim2.fromOffset(120, 36), Text = "Button", BackgroundColor3 = Color3.fromRGB(57, 121, 232)},
+	ParticleEmitter = {Rate = 20},
+	PointLight = {Brightness = 1, Range = 16},
+	Sound = {Volume = 0.5, Looped = false},
+	Highlight = {FillTransparency = 0.5},
+}
+
+function M.sectionOf(className)
+	for section, list in pairs(M.Sections) do
+		for _, c in ipairs(list) do
+			if c == className then return section end
+		end
+	end
+	return nil
+end
+
+-- Creates an object with defaults merged with props. Returns the instance, or nil and an error.
+function M.create(className, parent, props)
+	local ok, inst = pcall(Instance.new, className)
+	if not ok then
+		return nil, "Unknown or unsupported class: " .. tostring(className)
+	end
+	local merged = {}
+	for k, v in pairs(M.Defaults[className] or {}) do merged[k] = v end
+	for k, v in pairs(props or {}) do merged[k] = v end
+	for k, v in pairs(merged) do
+		local setOk, err = pcall(function() inst[k] = v end)
+		if not setOk then
+			warn(("%s.%s could not be set: %s"):format(className, tostring(k), tostring(err)))
+		end
+	end
+	inst.Parent = parent
+	return inst
+end
+
+return M
+]]></ProtectedString>
+<bool name="Disabled">false</bool>
+</Properties></Item>
+    <Item class="KeyframeSequence" referent="RBX0030">
+      <Properties>
+        <string name="Name">WaveAnimation</string>
+        <token name="AuthoredHipHeight">2</token>
+        <bool name="Loop">true</bool>
+        <token name="Priority">2</token>
+      </Properties>
+      <Item class="Keyframe" referent="RBX0031">
+        <Properties>
+          <float name="Time">0</float>
+        </Properties>
+        <Item class="Pose" referent="RBX0032">
+          <Properties>
+            <string name="Name">HumanoidRootPart</string>
+            <CoordinateFrame name="CFrame"><X>0</X><Y>0</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+            <token name="EasingStyle">0</token>
+            <token name="EasingDirection">0</token>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Keyframe" referent="RBX0033">
+        <Properties>
+          <float name="Time">0.5</float>
+        </Properties>
+        <Item class="Pose" referent="RBX0034">
+          <Properties>
+            <string name="Name">HumanoidRootPart</string>
+            <CoordinateFrame name="CFrame"><X>0</X><Y>0</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+            <token name="EasingStyle">0</token>
+            <token name="EasingDirection">0</token>
+          </Properties>
+          <Item class="Pose" referent="RBX0035">
+            <Properties>
+              <string name="Name">UpperTorso</string>
+              <CoordinateFrame name="CFrame"><X>0</X><Y>0</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+              <token name="EasingStyle">0</token>
+              <token name="EasingDirection">0</token>
+            </Properties>
+            <Item class="Pose" referent="RBX0036">
+              <Properties>
+                <string name="Name">RightUpperArm</string>
+                <CoordinateFrame name="CFrame"><X>0</X><Y>0</Y><Z>0</Z><R00>0</R00><R01>-1</R01><R02>0</R02><R10>1</R10><R11>0</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+                <token name="EasingStyle">0</token>
+                <token name="EasingDirection">0</token>
+              </Properties>
+            </Item>
+          </Item>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="RBX0013">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+  <Item class="Script" referent="RBXSCollisionSetup">
+    <Properties>
+      <string name="Name">CollisionSetup</string>
+      <ProtectedString name="Source"><![CDATA[local PhysicsService = game:GetService("PhysicsService")
+
+local GROUPS = {"Default", "Characters", "Props", "Static", "Triggers", "Terrain"}
+for _, name in ipairs(GROUPS) do
+	if not PhysicsService:IsCollisionGroupRegistered(name) then
+		PhysicsService:RegisterCollisionGroup(name)
+	end
+end
+
+-- Collision matrix: triggers only detect characters, nothing physical.
+local function setPair(a, b, canCollide)
+	PhysicsService:CollisionGroupSetCollidable(a, b, canCollide)
+end
+setPair("Characters", "Characters", false)
+setPair("Triggers", "Triggers", false)
+setPair("Triggers", "Props", false)
+setPair("Triggers", "Static", false)
+setPair("Triggers", "Terrain", false)
+
+local function autoGroup(part)
+	if part:IsA("Terrain") then return "Terrain" end
+	if not part:IsA("BasePart") then return nil end
+	local model = part:FindFirstAncestorOfClass("Model")
+	if model and model:FindFirstChildOfClass("Humanoid") then return "Characters" end
+	if not part.CanCollide then return "Triggers" end
+	if part.Anchored then return "Static" end
+	return "Props"
+end
+
+local function apply(obj)
+	if obj:IsA("BasePart") then
+		local group = autoGroup(obj)
+		if group and obj.CollisionGroup ~= group then
+			obj.CollisionGroup = group
+		end
+	end
+end
+
+for _, d in ipairs(workspace:GetDescendants()) do apply(d) end
+workspace.DescendantAdded:Connect(function(d)
+	task.defer(apply, d)
+end)
+]]></ProtectedString>
+      <bool name="Disabled">false</bool>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript" referent="RBXSAssetInserter">
+    <Properties>
+      <string name="Name">AssetInserter</string>
+      <ProtectedString name="Source"><![CDATA[local InsertService = game:GetService("InsertService")
+
+local M = {}
+
+-- Loads a Roblox asset by numeric ID. Returns the Model, or nil and an error message.
+function M.insertById(id, parent)
+	local n = tonumber(id)
+	if not n or n <= 0 or math.floor(n) ~= n then
+		return nil, "Invalid asset ID: " .. tostring(id)
+	end
+	local ok, result = pcall(InsertService.LoadAsset, InsertService, math.floor(n))
+	if not ok then
+		return nil, "Could not load asset " .. tostring(n) .. ": " .. tostring(result)
+	end
+	result.Parent = parent or workspace
+	return result
+end
+
+return M
+]]></ProtectedString>
+      <bool name="Disabled">false</bool>
+    </Properties>
+  </Item>
+  <Item class="ModuleScript" referent="RBXSScriptAdder">
+    <Properties>
+      <string name="Name">ScriptAdder</string>
+      <ProtectedString name="Source"><![CDATA[local M = {}
+
+local KINDS = {Script = true, LocalScript = true, ModuleScript = true}
+
+-- Creates a new script of the given kind inside parent.
+function M.add(kind, name, parent)
+	if not KINDS[kind] then
+		return nil, "Unknown script type: " .. tostring(kind)
+	end
+	local s = Instance.new(kind)
+	s.Name = name or kind
+	s.Parent = parent
+	return s
+end
+
+return M
+]]></ProtectedString>
+      <bool name="Disabled">false</bool>
+    </Properties>
+  </Item>
+  </Item>
+  <Item class="ServerStorage" referent="RBX0014">
+    <Properties>
+      <string name="Name">ServerStorage</string>
+    </Properties>
+<Item class="Folder" referent="RBXPLUGINS"><Properties><string name="Name">Plugins</string></Properties></Item>
+<Item class="ModuleScript" referent="RBXPLUGINMGR"><Properties>
+<string name="Name">PluginManager</string>
+<ProtectedString name="Source"><![CDATA[local M = {}
+
+-- Plugins are ModuleScripts stored in ServerStorage.Plugins. Each returns a table:
+-- { name = "My Plugin", version = "1.0", onEnable = function(api) end, onDisable = function() end }
+local folder = game:GetService("ServerStorage"):FindFirstChild("Plugins")
+local loaded = {}
+
+function M.loadAll()
+	if not folder then return {} end
+	for _, mod in ipairs(folder:GetChildren()) do
+		if mod:IsA("ModuleScript") then
+			local ok, plugin = pcall(require, mod)
+			if ok and type(plugin) == "table" then
+				loaded[mod.Name] = {module = mod, plugin = plugin, enabled = false}
+			else
+				warn("Plugin failed to load: " .. mod.Name .. " (" .. tostring(plugin) .. ")")
+			end
+		end
+	end
+	return M.list()
+end
+
+function M.list()
+	local out = {}
+	for id, entry in pairs(loaded) do
+		table.insert(out, {id = id, name = entry.plugin.name or id, version = entry.plugin.version or "?", enabled = entry.enabled})
+	end
+	table.sort(out, function(a, b) return a.id < b.id end)
+	return out
+end
+
+function M.enable(id)
+	local entry = loaded[id]
+	if not entry or entry.enabled then return false end
+	entry.enabled = true
+	if entry.plugin.onEnable then
+		local ok, err = pcall(entry.plugin.onEnable, {game = game})
+		if not ok then warn("Plugin " .. id .. " error: " .. tostring(err)) end
+	end
+	return true
+end
+
+function M.disable(id)
+	local entry = loaded[id]
+	if not entry or not entry.enabled then return false end
+	entry.enabled = false
+	if entry.plugin.onDisable then
+		local ok, err = pcall(entry.plugin.onDisable)
+		if not ok then warn("Plugin " .. id .. " error: " .. tostring(err)) end
+	end
+	return true
+end
+
+function M.uninstall(id)
+	M.disable(id)
+	local entry = loaded[id]
+	if entry then
+		entry.module:Destroy()
+		loaded[id] = nil
+		return true
+	end
+	return false
+end
+
+return M
+]]></ProtectedString>
+<bool name="Disabled">false</bool>
+</Properties></Item>
+  </Item>
+  <Item class="StarterGui" referent="RBX0015">
+    <Properties>
+      <string name="Name">StarterGui</string>
+    </Properties>
+<Item class="ScreenGui" referent="RBXG0045"><Properties>
+<string name="Name">StudioMobileUI</string>
+<bool name="ResetOnSpawn">false</bool>
+<token name="ZIndexBehavior">1</token>
+</Properties>
+<Item class="Frame" referent="RBXG0001"><Properties>
+<string name="Name">Topbar</string>
+<UDim2 name="Position"><XS>0</XS><XO>0</XO><YS>0</YS><YO>0</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>0</YS><YO>44</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1255</R><G>0.1373</G><B>0.1686</B></Color3>
+<bool name="Visible">true</bool>
+<token name="BorderSizePixel">0</token>
+
+</Properties></Item><Item class="TextLabel" referent="RBXG0002"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Studio Mobile</string>
+<UDim2 name="Position"><XS>0</XS><XO>12</XO><YS>0</YS><YO>0</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>300</XO><YS>0</YS><YO>20</YO></UDim2>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">1</token>
+<float name="TextSize">16</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0003"><Properties>
+<string name="Name">TabHome</string>
+<string name="Text">Home</string>
+<UDim2 name="Position"><XS>0</XS><XO>160</XO><YS>0</YS><YO>8</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>84</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0004"><Properties>
+<string name="Name">TabModel</string>
+<string name="Text">Model</string>
+<UDim2 name="Position"><XS>0</XS><XO>250</XO><YS>0</YS><YO>8</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>84</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0005"><Properties>
+<string name="Name">TabView</string>
+<string name="Text">View</string>
+<UDim2 name="Position"><XS>0</XS><XO>340</XO><YS>0</YS><YO>8</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>84</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0006"><Properties>
+<string name="Name">TabPlugins</string>
+<string name="Text">Plugins</string>
+<UDim2 name="Position"><XS>0</XS><XO>430</XO><YS>0</YS><YO>8</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>84</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0007"><Properties>
+<string name="Name">PlayButton</string>
+<string name="Text">Play</string>
+<UDim2 name="Position"><XS>1</XS><XO>-200</XO><YS>0</YS><YO>8</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>60</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.2235</R><G>0.4745</G><B>0.9098</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0008"><Properties>
+<string name="Name">StopButton</string>
+<string name="Text">Stop</string>
+<UDim2 name="Position"><XS>1</XS><XO>-134</XO><YS>0</YS><YO>8</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>60</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0009"><Properties>
+<string name="Name">SettingsButton</string>
+<string name="Text">Settings</string>
+<UDim2 name="Position"><XS>1</XS><XO>-68</XO><YS>0</YS><YO>8</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>60</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="Frame" referent="RBXG0010"><Properties>
+<string name="Name">Explorer</string>
+<UDim2 name="Position"><XS>0</XS><XO>8</XO><YS>0</YS><YO>52</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>220</XO><YS>1</YS><YO>-60</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1255</R><G>0.1373</G><B>0.1686</B></Color3>
+<bool name="Visible">true</bool>
+<token name="BorderSizePixel">0</token>
+
+</Properties><Item class="TextLabel" referent="RBXG0011"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Explorer</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>0</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-50</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">1</token>
+<float name="TextSize">16</float>
+</Properties><Item class="TextLabel" referent="RBXG0013"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Workspace
+  Camera
+  Terrain
+  Baseplate
+Players
+Lighting
+ReplicatedStorage
+ServerScriptService
+ServerStorage
+StarterGui
+StarterPack
+StarterPlayer
+SoundService</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>1</YS><YO>-50</YO></UDim2>
+<Color3 name="TextColor3"><R>0.6471</R><G>0.6667</G><B>0.7098</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">0</token>
+<float name="TextSize">16</float>
+</Properties></Item></Item><Item class="TextButton" referent="RBXG0012"><Properties>
+<string name="Name">ExplorerClose</string>
+<string name="Text">X</string>
+<UDim2 name="Position"><XS>1</XS><XO>-34</XO><YS>0</YS><YO>6</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>26</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties><Item class="TextLabel" referent="RBXG0013"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Workspace
+  Camera
+  Terrain
+  Baseplate
+Players
+Lighting
+ReplicatedStorage
+ServerScriptService
+ServerStorage
+StarterGui
+StarterPack
+StarterPlayer
+SoundService</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>1</YS><YO>-50</YO></UDim2>
+<Color3 name="TextColor3"><R>0.6471</R><G>0.6667</G><B>0.7098</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">0</token>
+<float name="TextSize">16</float>
+</Properties></Item></Item></Item><Item class="Frame" referent="RBXG0014"><Properties>
+<string name="Name">Viewport</string>
+<UDim2 name="Position"><XS>0</XS><XO>236</XO><YS>0</YS><YO>52</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-472</XO><YS>1</YS><YO>-60</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.0902</R><G>0.098</G><B>0.1216</B></Color3>
+<bool name="Visible">true</bool>
+<token name="BorderSizePixel">0</token>
+
+</Properties></Item><Item class="TextLabel" referent="RBXG0015"><Properties>
+<string name="Name">Label</string>
+<string name="Text">3D Viewport</string>
+<UDim2 name="Position"><XS>0.5</XS><XO>-60</XO><YS>0.5</YS><YO>-10</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>120</XO><YS>0</YS><YO>20</YO></UDim2>
+<Color3 name="TextColor3"><R>0.6471</R><G>0.6667</G><B>0.7098</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">0</token>
+<float name="TextSize">16</float>
+</Properties></Item><Item class="Frame" referent="RBXG0016"><Properties>
+<string name="Name">Properties</string>
+<UDim2 name="Position"><XS>1</XS><XO>-228</XO><YS>0</YS><YO>52</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>220</XO><YS>0.5</YS><YO>-60</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1255</R><G>0.1373</G><B>0.1686</B></Color3>
+<bool name="Visible">true</bool>
+<token name="BorderSizePixel">0</token>
+
+</Properties><Item class="TextLabel" referent="RBXG0017"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Properties</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>0</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-50</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">1</token>
+<float name="TextSize">16</float>
+</Properties><Item class="TextBox" referent="RBXG0019"><Properties>
+<string name="Name">PropertySearch</string>
+<string name="Text"></string>
+<string name="PlaceholderText">Search properties...</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">0</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextLabel" referent="RBXG0020"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Select an object to view its properties.</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>80</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>40</YO></UDim2>
+<Color3 name="TextColor3"><R>0.6471</R><G>0.6667</G><B>0.7098</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">0</token>
+<float name="TextSize">16</float>
+</Properties></Item></Item><Item class="TextButton" referent="RBXG0018"><Properties>
+<string name="Name">PropertiesClose</string>
+<string name="Text">X</string>
+<UDim2 name="Position"><XS>1</XS><XO>-34</XO><YS>0</YS><YO>6</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>26</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties><Item class="TextBox" referent="RBXG0019"><Properties>
+<string name="Name">PropertySearch</string>
+<string name="Text"></string>
+<string name="PlaceholderText">Search properties...</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">0</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextLabel" referent="RBXG0020"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Select an object to view its properties.</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>80</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>40</YO></UDim2>
+<Color3 name="TextColor3"><R>0.6471</R><G>0.6667</G><B>0.7098</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">0</token>
+<float name="TextSize">16</float>
+</Properties></Item></Item></Item><Item class="Frame" referent="RBXG0021"><Properties>
+<string name="Name">Toolbox</string>
+<UDim2 name="Position"><XS>0</XS><XO>8</XO><YS>0.5</YS><YO>8</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>220</XO><YS>0.5</YS><YO>-60</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1255</R><G>0.1373</G><B>0.1686</B></Color3>
+<bool name="Visible">true</bool>
+<token name="BorderSizePixel">0</token>
+
+</Properties><Item class="TextLabel" referent="RBXG0022"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Toolbox</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>0</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-50</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">1</token>
+<float name="TextSize">16</float>
+</Properties><Item class="TextBox" referent="RBXG0024"><Properties>
+<string name="Name">ToolboxSearch</string>
+<string name="Text"></string>
+<string name="PlaceholderText">Search models...</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">0</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextLabel" referent="RBXG0025"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Search results will appear here.</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>80</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>40</YO></UDim2>
+<Color3 name="TextColor3"><R>0.6471</R><G>0.6667</G><B>0.7098</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">0</token>
+<float name="TextSize">16</float>
+</Properties></Item></Item><Item class="TextButton" referent="RBXG0023"><Properties>
+<string name="Name">ToolboxClose</string>
+<string name="Text">X</string>
+<UDim2 name="Position"><XS>1</XS><XO>-34</XO><YS>0</YS><YO>6</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>26</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties><Item class="TextBox" referent="RBXG0024"><Properties>
+<string name="Name">ToolboxSearch</string>
+<string name="Text"></string>
+<string name="PlaceholderText">Search models...</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">0</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextLabel" referent="RBXG0025"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Search results will appear here.</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>80</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>40</YO></UDim2>
+<Color3 name="TextColor3"><R>0.6471</R><G>0.6667</G><B>0.7098</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">0</token>
+<float name="TextSize">16</float>
+</Properties></Item></Item></Item><Item class="Frame" referent="RBXG0026"><Properties>
+<string name="Name">AnimationEditor</string>
+<UDim2 name="Position"><XS>1</XS><XO>-228</XO><YS>0.5</YS><YO>8</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>220</XO><YS>0.5</YS><YO>-60</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1255</R><G>0.1373</G><B>0.1686</B></Color3>
+<bool name="Visible">true</bool>
+<token name="BorderSizePixel">0</token>
+
+</Properties><Item class="TextLabel" referent="RBXG0027"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Animation Editor</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>0</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-50</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">1</token>
+<float name="TextSize">16</float>
+</Properties><Item class="TextButton" referent="RBXG0036"><Properties>
+<string name="Name">PlayAnim</string>
+<string name="Text">Play</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>0</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>60</XO><YS>0</YS><YO>0</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.2235</R><G>0.4745</G><B>0.9098</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0029"><Properties>
+<string name="Name">Bone_Head</string>
+<string name="Text">[x] Head</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0030"><Properties>
+<string name="Name">Bone_UpperTorso</string>
+<string name="Text">[x] UpperTorso</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>70</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0031"><Properties>
+<string name="Name">Bone_LowerTorso</string>
+<string name="Text">[x] LowerTorso</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>100</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0032"><Properties>
+<string name="Name">Bone_LeftUpperArm</string>
+<string name="Text">[x] LeftUpperArm</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>130</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0033"><Properties>
+<string name="Name">Bone_RightUpperArm</string>
+<string name="Text">[x] RightUpperArm</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>160</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0034"><Properties>
+<string name="Name">Bone_LeftUpperLeg</string>
+<string name="Text">[x] LeftUpperLeg</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>190</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0035"><Properties>
+<string name="Name">Bone_RightUpperLeg</string>
+<string name="Text">[x] RightUpperLeg</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>220</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item></Item><Item class="TextButton" referent="RBXG0028"><Properties>
+<string name="Name">AnimationEditorClose</string>
+<string name="Text">X</string>
+<UDim2 name="Position"><XS>1</XS><XO>-34</XO><YS>0</YS><YO>6</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>26</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties><Item class="TextButton" referent="RBXG0036"><Properties>
+<string name="Name">PlayAnim</string>
+<string name="Text">Play</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>0</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>60</XO><YS>0</YS><YO>0</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.2235</R><G>0.4745</G><B>0.9098</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0029"><Properties>
+<string name="Name">Bone_Head</string>
+<string name="Text">[x] Head</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0030"><Properties>
+<string name="Name">Bone_UpperTorso</string>
+<string name="Text">[x] UpperTorso</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>70</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0031"><Properties>
+<string name="Name">Bone_LowerTorso</string>
+<string name="Text">[x] LowerTorso</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>100</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0032"><Properties>
+<string name="Name">Bone_LeftUpperArm</string>
+<string name="Text">[x] LeftUpperArm</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>130</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0033"><Properties>
+<string name="Name">Bone_RightUpperArm</string>
+<string name="Text">[x] RightUpperArm</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>160</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0034"><Properties>
+<string name="Name">Bone_LeftUpperLeg</string>
+<string name="Text">[x] LeftUpperLeg</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>190</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0035"><Properties>
+<string name="Name">Bone_RightUpperLeg</string>
+<string name="Text">[x] RightUpperLeg</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>220</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item></Item></Item><Item class="Frame" referent="RBXG0037"><Properties>
+<string name="Name">Settings</string>
+<UDim2 name="Position"><XS>0.5</XS><XO>-170</XO><YS>0.5</YS><YO>-160</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>340</XO><YS>0</YS><YO>320</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1255</R><G>0.1373</G><B>0.1686</B></Color3>
+<bool name="Visible">true</bool>
+<token name="BorderSizePixel">0</token>
+
+</Properties><Item class="TextLabel" referent="RBXG0038"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Settings</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>0</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-50</XO><YS>0</YS><YO>28</YO></UDim2>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">1</token>
+<float name="TextSize">16</float>
+</Properties><Item class="TextButton" referent="RBXG0040"><Properties>
+<string name="Name">RigR6</string>
+<string name="Text">Rig: R6</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>0.5</XS><XO>-15</XO><YS>0</YS><YO>32</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0041"><Properties>
+<string name="Name">RigR15</string>
+<string name="Text">Rig: R15</string>
+<UDim2 name="Position"><XS>0.5</XS><XO>5</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>0.5</XS><XO>-15</XO><YS>0</YS><YO>32</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0042"><Properties>
+<string name="Name">ShowHiddenUI</string>
+<string name="Text">Show all hidden UI</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>84</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>32</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.2235</R><G>0.4745</G><B>0.9098</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0043"><Properties>
+<string name="Name">HttpToggle</string>
+<string name="Text">HTTP requests: off</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>128</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>32</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextLabel" referent="RBXG0044"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Publishing needs your own Roblox API key entered in the publish panel.</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>172</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>50</YO></UDim2>
+<Color3 name="TextColor3"><R>0.6471</R><G>0.6667</G><B>0.7098</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">0</token>
+<float name="TextSize">16</float>
+</Properties></Item></Item><Item class="TextButton" referent="RBXG0039"><Properties>
+<string name="Name">SettingsClose</string>
+<string name="Text">X</string>
+<UDim2 name="Position"><XS>1</XS><XO>-34</XO><YS>0</YS><YO>6</YO></UDim2>
+<UDim2 name="Size"><XS>0</XS><XO>26</XO><YS>0</YS><YO>26</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties><Item class="TextButton" referent="RBXG0040"><Properties>
+<string name="Name">RigR6</string>
+<string name="Text">Rig: R6</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>0.5</XS><XO>-15</XO><YS>0</YS><YO>32</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0041"><Properties>
+<string name="Name">RigR15</string>
+<string name="Text">Rig: R15</string>
+<UDim2 name="Position"><XS>0.5</XS><XO>5</XO><YS>0</YS><YO>40</YO></UDim2>
+<UDim2 name="Size"><XS>0.5</XS><XO>-15</XO><YS>0</YS><YO>32</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0042"><Properties>
+<string name="Name">ShowHiddenUI</string>
+<string name="Text">Show all hidden UI</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>84</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>32</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.2235</R><G>0.4745</G><B>0.9098</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextButton" referent="RBXG0043"><Properties>
+<string name="Name">HttpToggle</string>
+<string name="Text">HTTP requests: off</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>128</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>32</YO></UDim2>
+<Color3 name="BackgroundColor3"><R>0.1608</R><G>0.1765</G><B>0.2157</B></Color3>
+<Color3 name="TextColor3"><R>1.0</R><G>1.0</G><B>1.0</B></Color3>
+<token name="BorderSizePixel">0</token>
+<token name="Font">1</token>
+<float name="TextSize">14</float>
+</Properties></Item><Item class="TextLabel" referent="RBXG0044"><Properties>
+<string name="Name">Label</string>
+<string name="Text">Publishing needs your own Roblox API key entered in the publish panel.</string>
+<UDim2 name="Position"><XS>0</XS><XO>10</XO><YS>0</YS><YO>172</YO></UDim2>
+<UDim2 name="Size"><XS>1</XS><XO>-20</XO><YS>0</YS><YO>50</YO></UDim2>
+<Color3 name="TextColor3"><R>0.6471</R><G>0.6667</G><B>0.7098</B></Color3>
+<bool name="BackgroundTransparency">true</bool>
+<token name="TextXAlignment">0</token>
+<token name="Font">0</token>
+<float name="TextSize">16</float>
+</Properties></Item></Item></Item>
+<Item class="LocalScript" referent="RBXG0046"><Properties>
+<string name="Name">EditorUI</string>
+<ProtectedString name="Source"><![CDATA[local gui = script.Parent
+local hidden = {}
+
+local function hidePanel(name)
+	local f = gui:FindFirstChild(name)
+	if f then f.Visible = false; hidden[name] = true end
+end
+
+local panels = {"Explorer", "Properties", "Toolbox", "AnimationEditor"}
+for _, name in ipairs(panels) do
+	local close = gui[name] and gui[name]:FindFirstChild(name .. "Close")
+	if close then
+		close.MouseButton1Click:Connect(function() hidePanel(name) end)
+	end
+end
+
+gui.Settings.Visible = false
+gui.SettingsButton.MouseButton1Click:Connect(function()
+	gui.Settings.Visible = not gui.Settings.Visible
+end)
+gui.Settings.SettingsClose.MouseButton1Click:Connect(function()
+	gui.Settings.Visible = false
+end)
+
+gui.Settings.ShowHiddenUI.MouseButton1Click:Connect(function()
+	for name in pairs(hidden) do
+		gui[name].Visible = true
+	end
+	hidden = {}
+end)
+
+local rig = "R15"
+local function setRig(r)
+	rig = r
+	gui.Settings.RigR6.BackgroundTransparency = (r == "R6") and 0 or 0.5
+	gui.Settings.RigR15.BackgroundTransparency = (r == "R15") and 0 or 0.5
+end
+gui.Settings.RigR6.MouseButton1Click:Connect(function() setRig("R6") end)
+gui.Settings.RigR15.MouseButton1Click:Connect(function() setRig("R15") end)
+setRig("R15")
+
+-- Bone visibility: finds a Model named "Rig" in Workspace and shows/hides matching parts.
+local bonesVisible = {}
+local function getRig()
+	return workspace:FindFirstChild("Rig")
+end
+local function setBone(name, visible)
+	local rigModel = getRig()
+	if not rigModel then return end
+	local part = rigModel:FindFirstChild(name, true)
+	if part and part:IsA("BasePart") then
+		part.LocalTransparencyModifier = visible and 0 or 1
+	end
+end
+for _, bone in ipairs({"Head","UpperTorso","LowerTorso","LeftUpperArm","RightUpperArm","LeftUpperLeg","RightUpperLeg"}) do
+	bonesVisible[bone] = true
+	local btn = gui.AnimationEditor:FindFirstChild("Bone_" .. bone)
+	if btn then
+		btn.MouseButton1Click:Connect(function()
+			bonesVisible[bone] = not bonesVisible[bone]
+			btn.Text = (bonesVisible[bone] and "[x] " or "[ ] ") .. bone
+			setBone(bone, bonesVisible[bone])
+		end)
+	end
+end
+]]></ProtectedString>
+<bool name="Disabled">false</bool>
+</Properties></Item>
+</Item>
+  </Item>
+  <Item class="StarterPack" referent="RBX0016">
+    <Properties>
+      <string name="Name">StarterPack</string>
+    </Properties>
+  </Item>
+  <Item class="StarterPlayer" referent="RBX0017">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+  </Item>
+  <Item class="SoundService" referent="RBX0018">
+    <Properties>
+      <string name="Name">SoundService</string>
+    </Properties>
+  </Item>
+  <Item class="Teams" referent="RBX0019">
+    <Properties>
+      <string name="Name">Teams</string>
+    </Properties>
+  </Item>
+</roblox>
